@@ -389,7 +389,7 @@ const css=document.createElement('style');css.textContent=`#mus{position:fixed;t
 #mus i{display:inline-flex;gap:2px;align-items:flex-end;height:14px}#mus i b{width:3px;background:var(--sun);border-radius:2px;height:4px}
 #mus.on i b{animation:eq 1s ease-in-out infinite}#mus.on i b:nth-child(2){animation-delay:-.3s}#mus.on i b:nth-child(3){animation-delay:-.6s}
 @keyframes eq{50%{height:14px}}@media(max-width:600px){#mus{top:auto;bottom:14px;right:auto;left:12px}}@media(prefers-reduced-motion:reduce){#mus.on i b{animation:none;height:10px}}`;document.head.append(css);
-const b=document.createElement('button');b.id='mus';b.setAttribute('aria-pressed','false');b.innerHTML='<i><b></b><b></b><b></b></i><span>Play music</span>';document.body.append(b);
+const b=document.createElement('button');b.id='mus';b.setAttribute('aria-haspopup','dialog');b.innerHTML='<i><b></b><b></b><b></b></i><span>Play music</span>';document.body.append(b);
 let ac,master,timer,next=0,bar=0,on=false;
 const CH=[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],PENT=[72,74,76,79,81,84],hz=m=>440*Math.pow(2,(m-69)/12);
 function setup(){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;
@@ -403,7 +403,37 @@ function sched(){while(next<ac.currentTime+1.5){const c=CH[bar%4];c.forEach(m=>t
     for(let k=0;k<8;k++)if(Math.random()<.32)tone(PENT[(Math.random()*PENT.length)|0],next+k*.5,1.6,.05,'sine');next+=4;bar++}}
 function start(){if(!ac)setup();ac.resume();next=Math.max(next,ac.currentTime+.1);sched();timer=setInterval(sched,400);master.gain.cancelScheduledValues(ac.currentTime);master.gain.linearRampToValueAtTime(.9,ac.currentTime+2)}
 function stop(){if(!ac)return;clearInterval(timer);master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(master.gain.value,ac.currentTime);master.gain.linearRampToValueAtTime(0,ac.currentTime+.8);setTimeout(()=>{if(!on)ac.suspend()},900)}
-b.onclick=()=>{on=!on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Music on':'Play music';on?start():stop();try{localStorage.setItem('dear2027-music',on?'1':'0')}catch(e){}};
+window.__beachToggle=()=>{on=!on;window.__beachOn=on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);window.__beachSync&&window.__beachSync(on);on?start():stop();try{localStorage.setItem('dear2027-music',on?'1':'0')}catch(e){}};b.onclick=window.__beachToggle;
 document.addEventListener('visibilitychange',()=>{if(!ac||!on)return;document.hidden?ac.suspend():ac.resume()});
+})();
+</script><script>/* music panel: built-in beach tune + her own playlist (Spotify, YouTube, Apple Music, SoundCloud) */
+(function(){
+const mb=document.getElementById('mus');if(!mb)return;
+const css=document.createElement('style');css.textContent=`#mup{position:fixed;top:114px;right:12px;z-index:45;width:min(360px,calc(100vw - 24px));background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 10px 30px #0008;display:grid;gap:10px}
+#mup.hide{visibility:hidden;pointer-events:none;opacity:0;height:0;padding:0;border:0;overflow:hidden}#mup h3{font-size:20px}#mup .r{display:flex;gap:8px;align-items:center}#mup input{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;color:var(--ink)}
+#mup button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;padding:0 12px}#mup button.y{background:var(--sun);color:var(--on);border:0}#mup small{color:var(--soft);font-size:12.5px;line-height:1.35}
+#mup iframe{width:100%;border:0;border-radius:12px;background:#0003}@media(max-width:600px){#mup{top:auto;bottom:64px;left:12px;right:auto}}`;document.head.append(css);
+const p=document.createElement('div');p.id='mup';p.className='hide';p.setAttribute('role','dialog');p.setAttribute('aria-label','Music');
+p.innerHTML=`<div class="r"><h3 style="flex:1">Music</h3><button id="mux" aria-label="Close music panel">Close</button></div>
+<div class="r"><span style="flex:1;font-weight:600">🌊 Beach tune</span><button id="mut">Play</button></div>
+<div style="font-weight:600">🎧 My playlist</div><div class="r"><input id="mul" placeholder="Paste a Spotify or YouTube link" autocomplete="off"><button class="y" id="mus2">Add</button></div>
+<small>Works with Spotify, YouTube, Apple Music and SoundCloud links. Press play in the player below. Sign in to Spotify in this browser to hear full songs.</small><div id="muf"></div><button id="mur" hidden>Remove my playlist</button>`;document.body.append(p);
+function embed(u){u=(u||'').trim();let m;
+  if(m=u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist|show|episode)\/([A-Za-z0-9]+)/))return[`https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0`,m[1]==='track'?152:352];
+  if(m=u.match(/[?&]list=([A-Za-z0-9_-]+)/))return[`https://www.youtube.com/embed/videoseries?list=${m[1]}`,203];
+  if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{11})/))return[`https://www.youtube.com/embed/${m[1]}`,203];
+  if(m=u.match(/^https:\/\/music\.apple\.com\/(.+)$/))return[`https://embed.music.apple.com/${m[1]}`,300];
+  if(/^https:\/\/(on\.)?soundcloud\.com\//.test(u))return[`https://w.soundcloud.com/player/?url=${encodeURIComponent(u)}&color=%23ffd43b`,300];
+  return null}
+const f=p.querySelector('#muf'),inp=p.querySelector('#mul'),rmv=p.querySelector('#mur');
+function show(u){const e=embed(u);if(!e){f.innerHTML='';rmv.hidden=true;return false}f.innerHTML=`<iframe src="${e[0]}" height="${e[1]}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="My playlist"></iframe>`;rmv.hidden=false;inp.value=u;return true}
+let saved='';try{saved=localStorage.getItem('dear2027-playlist')||''}catch(e){}if(saved)show(saved);
+p.querySelector('#mus2').onclick=()=>{if(show(inp.value)){try{localStorage.setItem('dear2027-playlist',inp.value.trim())}catch(e){}if(window.__beachOn)window.__beachToggle()}else{inp.focus();inp.setCustomValidity('That link doesn\'t look like Spotify, YouTube, Apple Music or SoundCloud');inp.reportValidity();setTimeout(()=>inp.setCustomValidity(''),2500)}};
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')p.querySelector('#mus2').click()});
+rmv.onclick=()=>{f.innerHTML='';rmv.hidden=true;inp.value='';try{localStorage.removeItem('dear2027-playlist')}catch(e){}};
+const tb=p.querySelector('#mut');tb.onclick=()=>{window.__beachToggle();};
+window.__beachSync=on=>{tb.textContent=on?'Pause':'Play';tb.classList.toggle('y',on)};
+p.querySelector('#mux').onclick=()=>p.classList.add('hide');
+mb.onclick=()=>p.classList.toggle('hide');mb.querySelector('span').textContent='Music';
 })();
 </script></body></html>
