@@ -17,6 +17,7 @@ input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--sun);flex:non
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}[hidden]{display:none!important}
 .w{max-width:1320px;margin:auto;padding-inline:20px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{flex:1}.soft{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bn{cursor:pointer}.bn:hover path:first-child,.bn:focus path:first-child{fill:#fff1a8}.drop{animation:jdrop .9s cubic-bezier(.3,0,.7,1)}@keyframes jdrop{from{transform:translateY(-460px)}to{transform:none}}
 </style></head><body>
 <style>
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}header .w{display:flex;align-items:center;gap:6px;height:60px}
@@ -24,7 +25,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 nav a{color:var(--soft);text-decoration:none;padding:0 14px;display:grid;place-items:center;font-weight:600;border-bottom:3px solid transparent;border-top:3px solid transparent}nav a.on{color:var(--ink);border-bottom-color:var(--sun)}
 @media(max-width:600px){.logo{display:none}nav{flex:1;justify-content:space-between}nav a{padding:0 8px}}
 </style>
-<header><div class="w"><div class="logo">Dear 2027</div><nav aria-label="Views"><a href="#year">Year</a><a href="#month">Month</a><a href="#board">Vision board</a><a href="#goal">Goal</a></nav></div></header>
+<header><div class="w"><div class="logo">Dear 2027</div><nav aria-label="Views"><a href="#year">Year</a><a href="#month">Month</a><a href="#board">Vision board</a><a href="#goal">Goal</a><a href="#jar">Happy jar</a></nav></div></header>
 <main>
 <style>
 .hero{position:relative;height:min(56vh,470px);min-height:390px;overflow:hidden;background:var(--deep);border-bottom:1px solid var(--line)}.hero canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -76,9 +77,9 @@ nav a{color:var(--soft);text-decoration:none;padding:0 14px;display:grid;place-i
 </style>
 <section id="v-board" hidden><div class="w" style="padding-block:28px 60px"><div class="row"><h1 style="font-size:44px">Vision board</h1><span class="sp"></span><button class="b" id="bz" aria-pressed="false">Zoom in</button></div><div id="bd"><img src="vision-board.jpg" width="2560" height="1600" alt="My 2027 vision board: gym, French and English test results, Canadian permanent residence, Paris, a 100K cake, a marketing job offer, brand deals and a growing following"></div></div></section>
 <style>.gt{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(120px,14%),1fr));gap:12px;margin-top:16px}.gt label,.f label{display:grid;gap:5px;font-size:15px;color:var(--soft)}#chart{width:100%;height:270px;display:block;margin-top:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}@media(max-width:800px){.two{grid-template-columns:1fr}}</style>
-<section id="v-goal" hidden><div class="hero"><canvas id="hero2" role="img" aria-label="Your face walks across the beach to the banana tree as you study"></canvas><div class="w"><h1 id="gt" style="font-size:clamp(38px,5.4vw,68px);max-width:11em;line-height:1"></h1><div class="gl"><div class="gname"></div><div class="bar"><i class="gbar"></i></div><div class="prline" style="margin-top:8px;font-weight:600"></div><div class="row"><button class="b y logb">Log study hours</button><button class="b" id="eg" style="background:var(--deep)">Edit goal</button></div></div></div></div>
+<section id="v-jar" hidden><div class="w" style="padding-block:28px 80px;text-align:center"><h1 style="font-size:44px">Happy jar</h1><p class="soft" style="margin-top:6px">One happy moment a day. One banana in the jar. Tap any banana to read it.</p><div class="row" style="justify-content:center;margin:18px 0 8px;gap:14px;align-items:center"><button class="b y" id="jaradd">Add today's banana</button><b id="jarcount" style="color:var(--sun)"></b></div><div id="jarbox"></div></div></section><section id="v-goal" hidden><div class="hero"><canvas id="hero2" role="img" aria-label="Your face walks along the beach to the banana tree as you study"></canvas><div class="w"><h1 id="gt" style="font-size:clamp(38px,5.4vw,68px);max-width:11em;line-height:1"></h1><div class="gl"><div class="gname"></div><div class="bar"><i class="gbar"></i></div><div class="prline" style="margin-top:8px;font-weight:600"></div><div class="row"><button class="b y logb">Log study hours</button><button class="b" id="eg" style="background:var(--deep)">Edit goal</button></div></div></div></div>
 <div class="w" style="padding-block:30px 60px"><h2>Monthly targets</h2><p class="soft">Dotted is the plan, solid is what you've logged.</p><svg id="chart" role="img" aria-label="Monthly targets and logged counts"></svg><div class="gt" id="targets"></div>
-<div style="margin-top:44px"><h2>PR invitation 🍁</h2><p class="soft">Tick each step as you go.</p><div id="prl" style="margin-top:10px"></div></div><div class="two" style="margin-top:44px"><div><h2>What's moving it</h2><div id="moving"></div></div><div><h2>Every week</h2><div id="habits"></div><button class="b" id="aw" style="margin-top:14px">Add a weekly habit</button></div></div></div></section>
+<div class="two" style="margin-top:44px"><div><h2>PR invitation 🍁</h2><p class="soft">Tick each step as you go.</p><div id="ckl-pr" style="margin-top:10px"></div></div><div><h2>New job 💼</h2><p class="soft">Change jobs in 2027, one step at a time.</p><div id="ckl-job" style="margin-top:10px"></div></div></div><div class="two" style="margin-top:44px"><div><h2>What's moving it</h2><div id="moving"></div></div><div><h2>Every week</h2><div id="habits"></div><button class="b" id="aw" style="margin-top:14px">Add a weekly habit</button></div></div></div></section>
 </main>
 <style>
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);width:min(480px,calc(100vw - 24px));padding:22px;max-height:88dvh;overflow:auto}dialog::backdrop{background:#061640cc}.f{display:grid;gap:14px;margin-top:16px}.f .c2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f label.in{display:flex;align-items:center;gap:10px;color:var(--ink);min-height:44px}
@@ -158,19 +159,19 @@ function palm(c,x,y,p,h,t){const H=h*(.07+p*.27),sc=.5+p*.5,top=[x+H*.08,y-H];c.
     const ex=top[0]+Math.cos(a)*L,ey=top[1]+Math.sin(a)*L*.55+L*.35,cx=top[0]+Math.cos(a)*L*.45,cy=top[1]-L*.32;c.strokeStyle=k%2?'#4cbf68':'#6fe08a';c.lineWidth=3+p*4;c.beginPath();c.moveTo(...top);c.quadraticCurveTo(cx,cy,ex,ey);c.stroke()}}
   if(p>=.75){const yl=p>=1;for(let i=0;i<5;i++){const d=(i-2)*4*sc;c.strokeStyle=yl?SU:'#9be07a';c.lineWidth=4.5*sc+1;c.beginPath();c.moveTo(top[0]+d,top[1]+4);c.quadraticCurveTo(top[0]+d*2.2,top[1]+12*sc,top[0]+d*.6,top[1]+20*sc);c.stroke()}}
   c.restore()}
-function land(cv,t){const[c,w,h]=fit(cv);if(!w)return;const key=cv.id,hz=h*.5,ix=w*(w<600?.74:.73),iy=h*.6;let L=layers[key];
+const beach=new Image();beach.src='beach.jpg';beach.onload=()=>{for(const k in layers)delete layers[k]};
+function land(cv,t){const[c,w,h]=fit(cv);if(!w)return;const key=cv.id,sx=w/500,sy=Math.max(h/440,sx/2.6),sxx=Math.max(sx,sy),dw=500*sxx,dx=(w-dw)/2,dy=h-545*sy,Y=o=>dy+o*sy,mob=w<600;
+  const ix=w*(mob?.74:.8),iy=Math.min(h-12,Y(505));let L=layers[key];
   if(!L||L.w!==cv.width||L.h!==cv.height){const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;const k=o.getContext('2d'),s=cv.width/w;k.scale(s,s);
-    for(let i=0;i<70;i++){k.fillStyle='rgba(251,238,226,'+(.15+hash(i,3)*.5)+')';k.fillRect(hash(i,1)*w,hash(i,2)*hz*.9,1.5,1.5)}
-    /* island */const iw=Math.min(w*.2,230);k.fillStyle='#d9b77c';k.strokeStyle=CR;k.lineWidth=1.6;k.beginPath();k.moveTo(ix-iw/2,iy+10);k.bezierCurveTo(ix-iw*.3,iy-14,ix+iw*.3,iy-14,ix+iw/2,iy+10);k.closePath();k.fill();k.stroke();
-    /* beach */const by=h*.78;k.beginPath();k.moveTo(0,by);k.bezierCurveTo(w*.18,by-h*.04,w*.4,h*.9,w*.62,h+4);k.lineTo(0,h+4);k.closePath();k.fillStyle='#d9b77c';k.fill();k.stroke();
-    k.globalAlpha=.5;k.strokeStyle='#b08850';for(let j=1;j<5;j++){k.beginPath();const off=j*h*.045;k.moveTo(0,by+off);k.bezierCurveTo(w*.15,by+off-h*.03,w*.34,h*.9+off,w*.5-j*w*.04,h+4);k.stroke()}k.globalAlpha=1;
-    const pts=[];const sx=w*.16,sy=h*.9;for(let i=0;i<=90;i++){const a=i/90,x=sx+(ix-34-sx)*a,yy=sy+(iy-4-sy)*a-Math.sin(a*Math.PI)*h*.08;pts.push([x,yy])}
-    L=layers[key]={o,w:cv.width,h:cv.height,pts,p:rm?pct():0,iw}}
-  /* daisy sun + sea */const sr=Math.min(34,h*.07),sxp=w*(w<600?.86:.9),syp=hz-h*.22;daisy(c,sxp,syp,sr,1,t);
-  c.strokeStyle=CR;const N=w<600?16:22;for(let i=0;i<N;i++){const z=i/N,y=hz+(h-hz)*Math.pow(z,1.7),a=1+z*5;c.globalAlpha=.25+.5*z;c.lineWidth=.8+z*.6;c.beginPath();for(let x=0;x<=w;x+=6){const yy=y+Math.sin(x*(.008-z*.004)+t*(.5+z*.3)+i*1.7)*a*.8;x?c.lineTo(x,yy):c.moveTo(x,yy)}c.stroke()}
-  c.globalAlpha=.8;c.strokeStyle=SU;c.lineWidth=2;for(let i=0;i<7;i++){const y=hz+6+i*i*3.2,wd=(14+i*7)*(.6+.4*Math.sin(t*1.3+i));c.beginPath();c.moveTo(sxp-wd/2,y);c.lineTo(sxp+wd/2,y);c.stroke()}c.globalAlpha=1;
-  c.drawImage(L.o,0,0,w,h);const goalp=pct();L.p+=rm?goalp-L.p:(goalp-L.p)*.03;
-  palm(c,ix,iy-4,L.p,h,t);
+    if(beach.complete&&beach.naturalWidth)k.drawImage(beach,dx,dy,dw,667*sy);else{k.fillStyle=DP;k.fillRect(0,0,w,h)}
+    const g=k.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(11,33,86,.72)');g.addColorStop(mob?.9:.5,'rgba(11,33,86,.25)');g.addColorStop(1,'rgba(11,33,86,0)');k.fillStyle=g;k.fillRect(0,0,w,h);
+    const pts=[];const sx0=w*(mob?.08:.12),sy0=h-16;for(let i=0;i<=90;i++){const a=i/90,x=sx0+(ix-30-sx0)*a,yy=sy0+(iy-4-sy0)*a+Math.sin(a*Math.PI)*h*.035;pts.push([x,yy])}
+    L=layers[key]={o,w:cv.width,h:cv.height,pts,p:rm?pct():0}}
+  c.drawImage(L.o,0,0,w,h);
+  c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1.2;for(let i=0;i<3;i++){const y=Y(398+i*22),ph=(t*.25+i*.33)%1;c.globalAlpha=Math.sin(ph*Math.PI)*.6;c.beginPath();for(let x=0;x<=w;x+=8){const yy=y+Math.sin(x*.01+t*.8+i)*2;x?c.lineTo(x,yy):c.moveTo(x,yy)}c.stroke()}c.globalAlpha=1;
+  const sr=Math.min(30,h*.065);daisy(c,w*(mob?.84:.9),Math.max(sr*2,Y(205)),sr,1,t);
+  const goalp=pct();L.p+=rm?goalp-L.p:(goalp-L.p)*.03;
+  palm(c,ix,iy,L.p,h*1.15,t);
   const n=L.pts.length-1,f=L.p*n,k=Math.floor(f),A=L.pts[k],B=L.pts[Math.min(n,k+1)],hx=A[0]+(B[0]-A[0])*(f-k),hy=A[1]+(B[1]-A[1])*(f-k);
   c.setLineDash([2,6]);c.lineCap='round';c.lineWidth=2.6;c.strokeStyle=CR;c.beginPath();L.pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke();c.setLineDash([]);
   c.lineWidth=4.5;c.strokeStyle=SU;c.beginPath();L.pts.slice(0,k+1).forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.lineTo(hx,hy);c.stroke();
@@ -267,28 +268,51 @@ function planSheet(){const m=cm,g=goal();sheet('Plan '+M[m],`<label>Anything Cla
     const ok=(Array.isArray(r)?r:[]).filter(x=>x&&x.title&&N(x.start)>=f&&N(x.end)<=L&&x.end>=x.start).slice(0,8);if(!ok.length)throw 0;if(!dlg.open)return;
     sheet('Ideas for '+M[m],ok.map((x,i)=>`<label class="in"><input type="checkbox" name="s${i}" checked><span>${esc(x.title)}<small class="soft" style="display:block">${span(x)}</small></span></label>`).join(''),{label:'Add to planner',save:v=>{ok.forEach((x,i)=>v['s'+i]&&put('items',uid()+i,{title:String(x.title).slice(0,80),type:x.start===x.end?'action':'project',start:x.start,end:x.end,goal:true,done:false},'Added'))}})}catch(x){b.disabled=false;b.textContent='Try again';toast(x?.code==='rate_limited'?'Claude is busy, try again in a minute':x?.code==='not_granted'?'Claude needs your permission to suggest steps':'No suggestions came back. Try again.')}}}
 
-/* PR invitation checklist */
-const PR_DEF=["Take the TCF (March 30)","Get TCF results: B2 or higher (NCLC 7+)","Add my French scores to my Express Entry profile","Check my new CRS score with the French bonus","Receive my invitation to apply (ITA) 🍁","Submit my PR application"];
-const prSteps=()=>S.settings.pr?.steps||PR_DEF.map(t=>({t,done:false}));
-function prv(){const st=prSteps(),d=st.filter(x=>x.done).length;$$('.prline').forEach(e=>e.textContent=`PR invitation: ${d} of ${st.length} steps done`);const l=$('#prl');if(!l)return;
-  l.innerHTML=st.map((x,i)=>`<label class="ck" style="display:flex;gap:10px;align-items:center;color:inherit;font-size:16px;padding:6px 0"><input type="checkbox" data-pr="${i}" ${x.done?'checked':''}>${esc(x.t)}</label>`).join('')}
-document.addEventListener('change',e=>{const i=e.target.dataset?.pr;if(i==null)return;const st=prSteps().map((x,k)=>k==+i?{...x,done:e.target.checked}:x);put('settings','pr',{steps:st},e.target.checked?'Step done! 🍁':'Step unticked')});
+/* goal checklists: PR invitation + new job */
+const CKL={pr:{name:'PR invitation',def:["Take the TCF (March 30)","Get TCF results: B2 or higher (NCLC 7+)","Add my French scores to my Express Entry profile","Check my new CRS score with the French bonus","Receive my invitation to apply (ITA) 🍁","Submit my PR application"]},
+  job:{name:'New job',def:["Update my resume and LinkedIn","List 20 companies I'd love to work for","Apply to at least 5 jobs a month","Do my first interview","Get a job offer 🎉","Start my new job"]}};
+const ckSteps=k=>S.settings[k]?.steps||CKL[k].def.map(t=>({t,done:false}));const prSteps=()=>ckSteps('pr');
+function prv(){const pl=Object.keys(CKL).map(k=>{const st=ckSteps(k);return`${CKL[k].name}: ${st.filter(x=>x.done).length} of ${st.length}`}).join(' · ');$$('.prline').forEach(e=>e.textContent=pl);
+  for(const k in CKL){const l=$('#ckl-'+k);if(!l)continue;l.innerHTML=ckSteps(k).map((x,i)=>`<label class="ck" style="display:flex;gap:10px;align-items:center;color:inherit;font-size:16px;padding:6px 0"><input type="checkbox" data-ck="${k}" data-i="${i}" ${x.done?'checked':''}>${esc(x.t)}</label>`).join('')}}
+document.addEventListener('change',e=>{const k=e.target.dataset?.ck;if(!k)return;const i=+e.target.dataset.i,st=ckSteps(k).map((x,j)=>j===i?{...x,done:e.target.checked}:x);put('settings',k,{steps:st},e.target.checked?(k==='pr'?'Step done! 🍁':'Step done! 💼'):'Step unticked')});
+
+/* happy jar: one banana a day */
+const jarDays=()=>S.settings.jar?.days||{};
+function jarForm(day){const d=jarDays(),dd=day||I(TODAY),cur=d[dd]||'';sheet(cur?'Your happy moment':'Add today\'s banana',`<label>Day<input type="date" name="day" id="f-jday" value="${dd}" required></label><label>What made you happy?<textarea name="txt" id="f-jtxt" rows="4" maxlength="400" required placeholder="Coffee with mom in the sun">${esc(cur)}</textarea></label>`,{k:['jar'],label:cur?'Save':'Drop it in the jar',del:cur?()=>{const n={...jarDays()};delete n[dd];put('settings','jar',{days:n},'Banana taken out')}:null,save:v=>{const n={...jarDays()};if(v.day!==dd)delete n[dd];n[v.day]=v.txt.trim();jarNew=v.day;put('settings','jar',{days:n},'🍌 Into the jar!')}})}
+let jarNew=null;
+function jarv(){const box=$('#jarbox');if(!box||view!=='jar')return;const d=jarDays(),ks=Object.keys(d).sort(),n=ks.length;
+  $('#jarcount').textContent=`${n} of 365 bananas`;$('#jaradd').textContent=d[I(TODAY)]?'Edit today\'s banana':'Add today\'s banana';
+  const W=340,H=440,cols=14,bw=W/cols,rh=13.5;let out='';
+  ks.forEach((k,i)=>{const r=Math.floor(i/cols),cI=i%cols,x=40+bw*(cI+.5)+(r%2?bw/2:0)-(r%2&&cI===cols-1?bw:0)+(hash(i,7)-.5)*5,y=490-rh*(r+.5)+(hash(i,8)-.5)*3,a=(hash(i,9)-.5)*70+(r%2?15:-15),drop=k===jarNew;
+    out+=`<g class="bn" data-jd="${k}" tabindex="0" role="button" aria-label="Happy moment from ${fmt(N(k))}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)}) scale(1.2)"><g${drop?' class="drop"':''}><path d="M-11 -2 Q0 9 11 -2 Q0 4 -11 -2 Z" fill="#ffd43b" stroke="#a87b10" stroke-width="1.2"/><path d="M11 -2 l2.5 -2" stroke="#6b4a10" stroke-width="2" stroke-linecap="round"/></g></g>`});
+  box.innerHTML=`<svg viewBox="0 70 420 470" style="width:min(100%,460px);height:auto;display:block;margin:0 auto" aria-label="Happy jar with ${n} bananas">
+<defs><clipPath id="jclip"><path d="M70 120 C40 140 36 170 36 210 L36 470 C36 500 56 512 90 512 L330 512 C364 512 384 500 384 470 L384 210 C384 170 380 140 350 120 Z"/></clipPath></defs>
+<ellipse cx="210" cy="522" rx="190" ry="12" fill="#0b2156" opacity=".6"/>
+<path d="M70 120 C40 140 36 170 36 210 L36 470 C36 500 56 512 90 512 L330 512 C364 512 384 500 384 470 L384 210 C384 170 380 140 350 120 Z" fill="rgba(201,219,255,.10)"/>
+<g clip-path="url(#jclip)">${out}</g>
+<path d="M70 120 C40 140 36 170 36 210 L36 470 C36 500 56 512 90 512 L330 512 C364 512 384 500 384 470 L384 210 C384 170 380 140 350 120" fill="none" stroke="#fbeee2" stroke-width="4"/>
+<path d="M58 200 C56 260 56 360 60 440" stroke="#fbeee2" stroke-width="6" stroke-linecap="round" opacity=".35" fill="none"/>
+<rect x="76" y="84" width="268" height="38" rx="10" fill="#ffd43b" stroke="#fbeee2" stroke-width="3"/><path d="M92 96 H328 M92 110 H328" stroke="#0e2f7c" stroke-width="2" opacity=".35"/>
+<path d="M150 178 h120 v60 h-120 z" fill="#fbeee2" opacity=".92" rx="6"/><text x="210" y="205" text-anchor="middle" font-family="Gloock,Georgia,serif" font-size="20" fill="#0e2f7c">2027</text><text x="210" y="227" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="#0e2f7c">happy jar</text>
+</svg>`;jarNew=null}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-jd]');if(b){const k=b.dataset.jd;sheet(fmt(N(k)),`<p class="q" style="font-family:Gloock,Georgia,serif;font-size:24px;line-height:1.25">“${esc(jarDays()[k])}”</p>`,{label:'Edit',save:()=>{setTimeout(()=>jarForm(k),0)}});return}if(e.target.id==='jaradd')jarForm()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.jd)e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
 
 /* monkey buddy (roams the bottom) + banana tree (top right) */
-const MK_SVG=`<svg viewBox="0 0 120 140" width="92" height="107" aria-hidden="true" class="mk-svg"><g stroke="#5a2e12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<path d="M14 118 C30 140 92 140 112 112 C102 102 96 104 90 108 C74 118 40 118 20 106 Z" fill="#ffd43b"/><path d="M108 113 l6 -10 l5 3 l-4 9 Z" fill="#6fd16a"/><path d="M14 118 l-6 2 l2 5 l8 -3" fill="#8a5a20"/>
-<g class="mk-tail"><path d="M44 90 C22 92 14 74 22 62 C28 54 38 58 34 66" fill="none" stroke-width="9"/><path d="M44 90 C22 92 14 74 22 62 C28 54 38 58 34 66" fill="none" stroke="#c8743a" stroke-width="4"/></g>
-<g class="mk-legl"><path d="M52 98 C48 106 46 110 44 116" fill="none" stroke-width="12"/><path d="M52 98 C48 106 46 110 44 116" fill="none" stroke="#c8743a" stroke-width="6"/><ellipse cx="44" cy="117" rx="8" ry="4.5" fill="#f6d7b0"/></g>
-<g class="mk-legr"><path d="M70 98 C74 106 76 110 78 114" fill="none" stroke-width="12"/><path d="M70 98 C74 106 76 110 78 114" fill="none" stroke="#c8743a" stroke-width="6"/><ellipse cx="80" cy="115" rx="8" ry="4.5" fill="#f6d7b0"/></g>
-<path d="M61 66 C44 66 42 84 46 94 C50 102 72 102 76 94 C80 84 78 66 61 66 Z" fill="#c8743a"/><ellipse cx="61" cy="86" rx="9" ry="11" fill="#f6d7b0" stroke="none"/>
-<g class="mk-arml"><path d="M48 74 C40 80 40 88 46 92" fill="none" stroke-width="11"/><path d="M48 74 C40 80 40 88 46 92" fill="none" stroke="#c8743a" stroke-width="5"/><circle cx="47" cy="92" r="5" fill="#f6d7b0"/></g>
-<g class="mk-armr"><path d="M74 74 C84 72 92 68 98 62" fill="none" stroke-width="11"/><path d="M74 74 C84 72 92 68 98 62" fill="none" stroke="#c8743a" stroke-width="5"/><circle cx="100" cy="60" r="5.5" fill="#f6d7b0"/></g>
-<circle cx="24" cy="40" r="10" fill="#c8743a"/><circle cx="24" cy="40" r="5.5" fill="#f6d7b0" stroke="none"/><circle cx="96" cy="40" r="10" fill="#c8743a"/><circle cx="96" cy="40" r="5.5" fill="#f6d7b0" stroke="none"/>
-<path d="M60 8 C36 8 26 22 26 40 C26 60 42 70 60 70 C78 70 94 60 94 40 C94 22 84 8 60 8 Z" fill="#c8743a"/><path d="M56 9 C54 2 60 -1 64 3 C62 4 61 6 62 9" fill="#c8743a"/>
-<path d="M60 30 C54 20 36 22 36 38 C36 56 48 64 60 64 C72 64 84 56 84 38 C84 22 66 20 60 30 Z" fill="#f6d7b0"/></g>
-<g class="mk-eyes"><ellipse cx="50" cy="40" rx="5.5" ry="7" fill="#2b1608"/><ellipse cx="70" cy="40" rx="5.5" ry="7" fill="#2b1608"/><circle cx="52" cy="37" r="2.2" fill="#fff"/><circle cx="72" cy="37" r="2.2" fill="#fff"/><circle cx="48.5" cy="43" r="1" fill="#fff"/><circle cx="68.5" cy="43" r="1" fill="#fff"/></g>
-<ellipse cx="42" cy="51" rx="5" ry="3" fill="#f59aa0" opacity=".8"/><ellipse cx="78" cy="51" rx="5" ry="3" fill="#f59aa0" opacity=".8"/>
-<path d="M54 52 Q60 61 66 52 Z" fill="#7a1f1f" stroke="#5a2e12" stroke-width="2" stroke-linejoin="round"/><path d="M57 56 Q60 59 63 56" fill="#f27c86"/></svg>`;
+const MK_SVG=`<svg viewBox="-4 0 124 140" width="95" height="107" aria-hidden="true" class="mk-svg"><g stroke="#4a2410" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<g class="mk-tail"><path d="M78 106 C100 110 106 88 102 72 C100 62 90 62 92 70" fill="none" stroke-width="11"/><path d="M78 106 C100 110 106 88 102 72 C100 62 90 62 92 70" fill="none" stroke="#a8602e" stroke-width="4.5"/></g>
+<g class="mk-legl"><path d="M44 110 L44 128 Q44 134 51 134 L58 134 Q61 134 60 128 L60 112 Z" fill="#a8602e"/></g>
+<g class="mk-legr"><path d="M64 112 L64 128 Q63 134 66 134 L73 134 Q80 134 80 128 L80 110 Z" fill="#a8602e"/></g>
+<path d="M62 78 C42 78 38 98 41 112 C44 124 80 124 83 112 C86 98 82 78 62 78 Z" fill="#a8602e"/><ellipse cx="62" cy="103" rx="12.5" ry="13" fill="#f6cfa0" stroke="none"/>
+<path d="M80 88 C88 96 88 108 84 116" fill="none" stroke-width="12"/><path d="M80 88 C88 96 88 108 84 116" fill="none" stroke="#a8602e" stroke-width="5"/>
+<g class="mk-armr"><path d="M46 90 C32 90 18 84 10 72" fill="none" stroke-width="12"/><path d="M46 90 C32 90 18 84 10 72" fill="none" stroke="#a8602e" stroke-width="5"/><path d="M3 70 C2 62 12 60 15 66 C16 70 13 74 9 74 C5 74 3 72 3 70 Z" fill="#a8602e"/></g>
+<circle cx="24" cy="50" r="13" fill="#a8602e"/><circle cx="24" cy="50" r="7.5" fill="#f6cfa0"/><circle cx="100" cy="50" r="13" fill="#a8602e"/><circle cx="100" cy="50" r="7.5" fill="#f6cfa0"/>
+<ellipse cx="62" cy="48" rx="37" ry="33" fill="#a8602e"/><path d="M56 16 C52 8 60 5 63 11 C66 5 74 8 70 15" fill="#a8602e"/>
+<path d="M62 34 C55 24 35 27 35 47 C35 66 49 74 62 74 C75 74 89 66 89 47 C89 27 69 24 62 34 Z" fill="#f6cfa0"/></g>
+<g class="mk-eyes"><circle cx="50" cy="49" r="5.2" fill="#2b1608"/><circle cx="74" cy="49" r="5.2" fill="#2b1608"/><circle cx="51.8" cy="47.2" r="1.8" fill="#fff"/><circle cx="75.8" cy="47.2" r="1.8" fill="#fff"/></g>
+<ellipse cx="42" cy="59" rx="6" ry="4" fill="#f2948a" opacity=".9"/><ellipse cx="82" cy="59" rx="6" ry="4" fill="#f2948a" opacity=".9"/>
+<path d="M59 55 Q62 53 65 55 Q62 59 59 55 Z" fill="#2b1608" stroke="#2b1608" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M56 61 Q62 73 68 61 Z" fill="#d9534f" stroke="#4a2410" stroke-width="2.5" stroke-linejoin="round"/><path d="M59 66 Q62 70 65 66" fill="#f27c86"/></svg>`;
 function treeSvg(p){const h=22+p*56,top=102-h,sc=.45+p*.55,n=p<.03?0:Math.max(2,Math.round(p*8)),F=[];
   for(let i=0;i<n;i++){const s=i%2?1:-1,k=Math.floor(i/2),ex=50+s*(16+k*6)*sc,ey=top+6+k*7*sc,cx=50+s*12*sc,cy=top-14*sc;F.push(`<path d="M50 ${top} Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="${k%2?'#4cbf68':'#6fe08a'}" stroke-width="${3+p*3}" stroke-linecap="round"/>`)}
   const sprout=p<.03?`<path d="M50 ${top} q-7 -7 -12 -3 M50 ${top} q7 -7 12 -3" stroke="#6fe08a" stroke-width="3" fill="none" stroke-linecap="round"/>`:'';
@@ -300,11 +324,11 @@ const mkCss=document.createElement('style');mkCss.textContent=`
 #mkm .mk-in{display:block;transition:transform .2s}#mkm.flip .mk-in{transform:scaleX(-1)}
 #mkm.hop .mk-svg{animation:mkhop .55s ease-in-out 2}@keyframes mkhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-34px) rotate(-6deg)}}
 #mkm.jump .mk-svg{animation:mkjump .5s ease-in-out 3}@keyframes mkjump{50%{transform:translateY(-46px)}}
-#mkm.hop .mk-legl,#mkm.jump .mk-legl{animation:mkleg .27s ease-in-out infinite alternate;transform-origin:52px 98px}
-#mkm.hop .mk-legr,#mkm.jump .mk-legr{animation:mkleg .27s ease-in-out infinite alternate-reverse;transform-origin:70px 98px}@keyframes mkleg{to{transform:rotate(22deg)}}
-.mk-armr{animation:mkwave 1.6s ease-in-out infinite;transform-origin:74px 74px}@keyframes mkwave{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(-18deg)}80%{transform:rotate(8deg)}}
-.mk-tail{animation:mktail 2.4s ease-in-out infinite;transform-origin:44px 90px}@keyframes mktail{50%{transform:rotate(12deg)}}
-.mk-eyes{animation:mkblink 4s infinite;transform-origin:60px 40px}@keyframes mkblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#mkm.hop .mk-legl,#mkm.jump .mk-legl{animation:mkleg .27s ease-in-out infinite alternate;transform-origin:52px 112px}
+#mkm.hop .mk-legr,#mkm.jump .mk-legr{animation:mkleg .27s ease-in-out infinite alternate-reverse;transform-origin:72px 112px}@keyframes mkleg{to{transform:rotate(22deg)}}
+.mk-armr{animation:mkwave 1.6s ease-in-out infinite;transform-origin:44px 90px}@keyframes mkwave{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(14deg)}80%{transform:rotate(-10deg)}}
+.mk-tail{animation:mktail 2.4s ease-in-out infinite;transform-origin:78px 106px}@keyframes mktail{50%{transform:rotate(12deg)}}
+.mk-eyes{animation:mkblink 4s infinite;transform-origin:62px 49px}@keyframes mkblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 #mks{position:fixed;bottom:118px;z-index:41;width:min(330px,calc(100vw - 24px));background:var(--ink);color:var(--on);border-radius:18px;padding:14px 16px;box-shadow:0 8px 24px #0007;font-size:15px;line-height:1.45}
 #mks p+p{margin-top:8px}#mks .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#mks button{border:0;border-radius:10px;padding:8px 12px;font-weight:700;background:var(--on);color:var(--ink);min-height:40px}#mks button.y{background:var(--sun);color:var(--on)}
 #mks .q{font-family:Gloock,Georgia,serif;font-size:19px;line-height:1.25}
@@ -351,8 +375,8 @@ function monkey(){const p=pct(),pc=Math.floor(p*100);if(!ready)return;
   mkLast=pc;localStorage.setItem('dear2027-mk',pc)}
 
 /* routing and start */
-function render(){goalv();prv();monkey();if(view==='year')year();if(view==='month')month();}
-function route(){const h=location.hash.slice(1),m=/^month-(\d+)$/.exec(h);const old=view;view=m||h==='month'?'month':['board','goal'].includes(h)?h:'year';if(m)cm=Math.max(0,Math.min(11,m[1]-1));['year','month','board','goal'].forEach(v=>$('#v-'+v).hidden=v!==view);$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));render();if(old!==view)scrollTo(0,0)}
+function render(){goalv();prv();jarv();monkey();if(view==='year')year();if(view==='month')month();}
+function route(){const h=location.hash.slice(1),m=/^month-(\d+)$/.exec(h);const old=view;view=m||h==='month'?'month':['board','goal','jar'].includes(h)?h:'year';if(m)cm=Math.max(0,Math.min(11,m[1]-1));['year','month','board','goal','jar'].forEach(v=>$('#v-'+v).hidden=v!==view);$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));render();if(old!==view)scrollTo(0,0)}
 addEventListener('hashchange',route);let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;render()}});
 async function connect(){const use=n=>self.claude?.use?self.claude.use(n).catch(()=>null):Promise.resolve(null),st=$('#status');
   const off=m=>{ready=true;st.hidden=false;st.textContent=m;render()};
