@@ -77,7 +77,7 @@ nav a{color:var(--soft);text-decoration:none;padding:0 14px;display:grid;place-i
 </style>
 <section id="v-board" hidden><div class="w" style="padding-block:28px 60px"><div class="row"><h1 style="font-size:44px">Vision board</h1><span class="sp"></span><button class="b" id="bz" aria-pressed="false">Zoom in</button></div><div id="bd"><img src="vision-board.jpg" width="2560" height="1600" alt="My 2027 vision board: gym, French and English test results, Canadian permanent residence, Paris, a 100K cake, a marketing job offer, brand deals and a growing following"></div></div></section>
 <style>.gt{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(120px,14%),1fr));gap:12px;margin-top:16px}.gt label,.f label{display:grid;gap:5px;font-size:15px;color:var(--soft)}#chart{width:100%;height:270px;display:block;margin-top:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}@media(max-width:800px){.two{grid-template-columns:1fr}}</style>
-<section id="v-jar" hidden><div class="w" style="padding-block:28px 80px;text-align:center"><h1 style="font-size:44px">Happy jar</h1><p class="soft" style="margin-top:6px">One happy moment a day. One banana in the jar. Tap any banana to read it.</p><div class="row" style="justify-content:center;margin:18px 0 8px;gap:14px;align-items:center"><button class="b y" id="jaradd">Add today's banana</button><b id="jarcount" style="color:var(--sun)"></b></div><div id="jarbox"></div></div></section><section id="v-goal" hidden><div class="hero"><canvas id="hero2" role="img" aria-label="Your face walks along the beach to the banana tree as you study"></canvas><div class="w"><h1 id="gt" style="font-size:clamp(38px,5.4vw,68px);max-width:11em;line-height:1"></h1><div class="gl"><div class="gname"></div><div class="bar"><i class="gbar"></i></div><div class="prline" style="margin-top:8px;font-weight:600"></div><div class="row"><button class="b y logb">Log study hours</button><button class="b" id="eg" style="background:var(--deep)">Edit goal</button></div></div></div></div>
+<section id="v-jar" hidden><div class="w" style="padding-block:28px 80px;text-align:center"><h1 style="font-size:44px">Happy jar</h1><p class="soft" style="margin-top:6px">One happy moment a day. One banana in the jar. Tap any banana to read it.</p><div class="row" style="justify-content:center;margin:18px 0 8px;gap:14px;align-items:center"><button class="b y" id="jaradd">Add today's banana</button><b id="jarcount" style="color:var(--sun)"></b></div><div id="jarbox"></div></div></section><section id="v-goal" hidden><div class="hero"><canvas id="hero2" role="img" aria-label="Your face climbs the mountain to the banana tree as you study"></canvas><div class="w"><h1 id="gt" style="font-size:clamp(38px,5.4vw,68px);max-width:11em;line-height:1"></h1><div class="gl"><div class="gname"></div><div class="bar"><i class="gbar"></i></div><div class="prline" style="margin-top:8px;font-weight:600"></div><div class="row"><button class="b y logb">Log study hours</button><button class="b" id="eg" style="background:var(--deep)">Edit goal</button></div></div></div></div>
 <div class="w" style="padding-block:30px 60px"><h2>Monthly targets</h2><p class="soft">Dotted is the plan, solid is what you've logged.</p><svg id="chart" role="img" aria-label="Monthly targets and logged counts"></svg><div class="gt" id="targets"></div>
 <div class="two" style="margin-top:44px"><div><h2>PR invitation 🍁</h2><p class="soft">Tick each step as you go.</p><div id="ckl-pr" style="margin-top:10px"></div></div><div><h2>New job 💼</h2><p class="soft">Change jobs in 2027, one step at a time.</p><div id="ckl-job" style="margin-top:10px"></div></div></div><div class="two" style="margin-top:44px"><div><h2>What's moving it</h2><div id="moving"></div></div><div><h2>Every week</h2><div id="habits"></div><button class="b" id="aw" style="margin-top:14px">Add a weekly habit</button></div></div></div></section>
 </main>
@@ -159,22 +159,17 @@ function palm(c,x,y,p,h,t){const H=h*(.07+p*.27),sc=.5+p*.5,top=[x+H*.08,y-H];c.
     const ex=top[0]+Math.cos(a)*L,ey=top[1]+Math.sin(a)*L*.55+L*.35,cx=top[0]+Math.cos(a)*L*.45,cy=top[1]-L*.32;c.strokeStyle=k%2?'#4cbf68':'#6fe08a';c.lineWidth=3+p*4;c.beginPath();c.moveTo(...top);c.quadraticCurveTo(cx,cy,ex,ey);c.stroke()}}
   if(p>=.75){const yl=p>=1;for(let i=0;i<5;i++){const d=(i-2)*4*sc;c.strokeStyle=yl?SU:'#9be07a';c.lineWidth=4.5*sc+1;c.beginPath();c.moveTo(top[0]+d,top[1]+4);c.quadraticCurveTo(top[0]+d*2.2,top[1]+12*sc,top[0]+d*.6,top[1]+20*sc);c.stroke()}}
   c.restore()}
-const beach=new Image();beach.src='beach.jpg';beach.onload=()=>{for(const k in layers)delete layers[k]};
-function land(cv,t){const[c,w,h]=fit(cv);if(!w)return;const key=cv.id,sx=w/500,sy=Math.max(h/440,sx/2.6),sxx=Math.max(sx,sy),dw=500*sxx,dx=(w-dw)/2,dy=h-545*sy,Y=o=>dy+o*sy,mob=w<600;
-  const ix=w*(mob?.74:.8),iy=Math.min(h-12,Y(505));let L=layers[key];
+function land(cv,t){const[c,w,h]=fit(cv);if(!w)return;const top=h*.46,P=(x,z)=>[x*w,top+h*.3+z*h*.4-H(x,z)*h*.47],key=cv.id;let L=layers[key];
   if(!L||L.w!==cv.width||L.h!==cv.height){const o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;const k=o.getContext('2d'),s=cv.width/w;k.scale(s,s);
-    if(beach.complete&&beach.naturalWidth)k.drawImage(beach,dx,dy,dw,667*sy);else{k.fillStyle=DP;k.fillRect(0,0,w,h)}
-    const g=k.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(11,33,86,.72)');g.addColorStop(mob?.9:.5,'rgba(11,33,86,.25)');g.addColorStop(1,'rgba(11,33,86,0)');k.fillStyle=g;k.fillRect(0,0,w,h);
-    const pts=[];const sx0=w*(mob?.08:.12),sy0=h-16;for(let i=0;i<=90;i++){const a=i/90,x=sx0+(ix-30-sx0)*a,yy=sy0+(iy-4-sy0)*a+Math.sin(a*Math.PI)*h*.035;pts.push([x,yy])}
+    for(let i=0;i<70;i++){k.fillStyle='rgba(251,238,226,'+(.15+hash(i,3)*.5)+')';k.fillRect(hash(i,1)*w,hash(i,2)*h*.6,1.5,1.5)}
+    const R=w<600?34:46;for(let r=0;r<=R;r++){const z=r/R;k.beginPath();for(let i=0;i<=w;i+=3){const p=P(i/w,z);i?k.lineTo(p[0],p[1]):k.moveTo(p[0],p[1])}k.lineWidth=.8+z*.5;k.strokeStyle='rgba(251,238,226,'+(.35+.45*z)+')';k.save();k.lineTo(w,h+9);k.lineTo(0,h+9);k.closePath();k.fillStyle=DP;k.fill();k.restore();k.beginPath();for(let i=0;i<=w;i+=3){const p=P(i/w,z);i?k.lineTo(p[0],p[1]):k.moveTo(p[0],p[1])}k.stroke()}
+    const pts=[];for(let i=0;i<=90;i++){const a=i/90;pts.push(P(.2+(PX-.2)*a+Math.sin(a*11)*.022*(1-a),.78+(PZ-.78)*Math.pow(a,.8)))}
     L=layers[key]={o,w:cv.width,h:cv.height,pts,p:rm?pct():0}}
-  c.drawImage(L.o,0,0,w,h);
-  c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1.2;for(let i=0;i<3;i++){const y=Y(398+i*22),ph=(t*.25+i*.33)%1;c.globalAlpha=Math.sin(ph*Math.PI)*.6;c.beginPath();for(let x=0;x<=w;x+=8){const yy=y+Math.sin(x*.01+t*.8+i)*2;x?c.lineTo(x,yy):c.moveTo(x,yy)}c.stroke()}c.globalAlpha=1;
-  const sr=Math.min(30,h*.065);daisy(c,w*(mob?.84:.9),Math.max(sr*2,Y(205)),sr,1,t);
-  const goalp=pct();L.p+=rm?goalp-L.p:(goalp-L.p)*.03;
-  palm(c,ix,iy,L.p,h*1.15,t);
-  const n=L.pts.length-1,f=L.p*n,k=Math.floor(f),A=L.pts[k],B=L.pts[Math.min(n,k+1)],hx=A[0]+(B[0]-A[0])*(f-k),hy=A[1]+(B[1]-A[1])*(f-k);
+  c.drawImage(L.o,0,0,w,h);const goalp=pct(),mv=Math.abs(goalp-L.p)>.002;L.p+=rm?goalp-L.p:(goalp-L.p)*.03;
+  const n=L.pts.length-1,f=L.p*n,k=Math.floor(f),A=L.pts[k],B=L.pts[Math.min(n,k+1)],hx=A[0]+(B[0]-A[0])*(f-k),hy=A[1]+(B[1]-A[1])*(f-k),sm=L.pts[n];
   c.setLineDash([2,6]);c.lineCap='round';c.lineWidth=2.6;c.strokeStyle=CR;c.beginPath();L.pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke();c.setLineDash([]);
   c.lineWidth=4.5;c.strokeStyle=SU;c.beginPath();L.pts.slice(0,k+1).forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.lineTo(hx,hy);c.stroke();
+  palm(c,sm[0]+4,sm[1]+2,L.p,h*.55,t);const dr=Math.min(30,h*.06);daisy(c,w*(w<600?.86:.9),h*.2,dr,1,t);
   c.save();c.translate(hx,hy);c.shadowColor=DP;c.shadowBlur=6;c.fillStyle=SU;c.font='700 17px Figtree,sans-serif';c.textAlign='center';c.shadowBlur=0;const fr=key==='hero2'?30:22,fy=Math.min(0,h-hy-fr-12);c.fillStyle=CR;c.beginPath();c.arc(2,fy,fr+2.5,0,7);c.fill();if(face.complete&&face.naturalWidth){c.save();c.beginPath();c.arc(2,fy,fr,0,7);c.clip();c.drawImage(face,2-fr,fy-fr,fr*2,fr*2);c.restore()}c.fillStyle=SU;c.fillText(Math.round(goalp*100)+'%',2,fy-fr-9);c.restore()}
 
 const wave=(c,y,t,a=3,x0=20,x1=380)=>{c.beginPath();for(let x=x0;x<=x1;x+=4)c.lineTo(x,y+Math.sin(x*.06+t+y)*a);c.stroke()},ln=(c,...p)=>{c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.stroke()},ci=(c,x,y,r)=>{c.beginPath();c.arc(x,y,r,0,7);c.stroke()},cu=(c,...p)=>{c.beginPath();c.moveTo(p[0],p[1]);c.bezierCurveTo(...p.slice(2));c.stroke()};
@@ -299,20 +294,17 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-jd]');if
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.jd)e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
 
 /* monkey buddy (roams the bottom) + banana tree (top right) */
-const MK_SVG=`<svg viewBox="-4 0 124 140" width="95" height="107" aria-hidden="true" class="mk-svg"><g stroke="#4a2410" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
-<g class="mk-tail"><path d="M78 106 C100 110 106 88 102 72 C100 62 90 62 92 70" fill="none" stroke-width="11"/><path d="M78 106 C100 110 106 88 102 72 C100 62 90 62 92 70" fill="none" stroke="#a8602e" stroke-width="4.5"/></g>
-<g class="mk-legl"><path d="M44 110 L44 128 Q44 134 51 134 L58 134 Q61 134 60 128 L60 112 Z" fill="#a8602e"/></g>
-<g class="mk-legr"><path d="M64 112 L64 128 Q63 134 66 134 L73 134 Q80 134 80 128 L80 110 Z" fill="#a8602e"/></g>
-<path d="M62 78 C42 78 38 98 41 112 C44 124 80 124 83 112 C86 98 82 78 62 78 Z" fill="#a8602e"/><ellipse cx="62" cy="103" rx="12.5" ry="13" fill="#f6cfa0" stroke="none"/>
-<path d="M80 88 C88 96 88 108 84 116" fill="none" stroke-width="12"/><path d="M80 88 C88 96 88 108 84 116" fill="none" stroke="#a8602e" stroke-width="5"/>
-<g class="mk-armr"><path d="M46 90 C32 90 18 84 10 72" fill="none" stroke-width="12"/><path d="M46 90 C32 90 18 84 10 72" fill="none" stroke="#a8602e" stroke-width="5"/><path d="M3 70 C2 62 12 60 15 66 C16 70 13 74 9 74 C5 74 3 72 3 70 Z" fill="#a8602e"/></g>
-<circle cx="24" cy="50" r="13" fill="#a8602e"/><circle cx="24" cy="50" r="7.5" fill="#f6cfa0"/><circle cx="100" cy="50" r="13" fill="#a8602e"/><circle cx="100" cy="50" r="7.5" fill="#f6cfa0"/>
-<ellipse cx="62" cy="48" rx="37" ry="33" fill="#a8602e"/><path d="M56 16 C52 8 60 5 63 11 C66 5 74 8 70 15" fill="#a8602e"/>
-<path d="M62 34 C55 24 35 27 35 47 C35 66 49 74 62 74 C75 74 89 66 89 47 C89 27 69 24 62 34 Z" fill="#f6cfa0"/></g>
-<g class="mk-eyes"><circle cx="50" cy="49" r="5.2" fill="#2b1608"/><circle cx="74" cy="49" r="5.2" fill="#2b1608"/><circle cx="51.8" cy="47.2" r="1.8" fill="#fff"/><circle cx="75.8" cy="47.2" r="1.8" fill="#fff"/></g>
-<ellipse cx="42" cy="59" rx="6" ry="4" fill="#f2948a" opacity=".9"/><ellipse cx="82" cy="59" rx="6" ry="4" fill="#f2948a" opacity=".9"/>
-<path d="M59 55 Q62 53 65 55 Q62 59 59 55 Z" fill="#2b1608" stroke="#2b1608" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M56 61 Q62 73 68 61 Z" fill="#d9534f" stroke="#4a2410" stroke-width="2.5" stroke-linejoin="round"/><path d="M59 66 Q62 70 65 66" fill="#f27c86"/></svg>`;
+const MK_SVG=`<svg viewBox="0 0 100 120" width="86" height="103" aria-hidden="true" class="mk-svg">
+<g class="mk-tail"><path d="M66 88c20 0 26-22 12-28" fill="none" stroke="#7a4a24" stroke-width="5" stroke-linecap="round"/></g>
+<g class="mk-legl"><path d="M40 96 q-6 10 -10 18" stroke="#8b5a2b" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="27" cy="115" rx="8" ry="4" fill="#e8c39e"/></g>
+<g class="mk-legr"><path d="M60 96 q6 10 10 18" stroke="#8b5a2b" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="73" cy="115" rx="8" ry="4" fill="#e8c39e"/></g>
+<ellipse cx="50" cy="82" rx="20" ry="21" fill="#8b5a2b"/><ellipse cx="50" cy="86" rx="12" ry="14" fill="#e8c39e"/>
+<g class="mk-arml"><path d="M33 72 q-14 6 -18 20" stroke="#8b5a2b" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="15" cy="93" r="5" fill="#e8c39e"/></g>
+<g class="mk-armr"><path d="M67 72 q14 -6 18 -22" stroke="#8b5a2b" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="85" cy="49" r="5" fill="#e8c39e"/></g>
+<circle cx="26" cy="36" r="9" fill="#8b5a2b"/><circle cx="74" cy="36" r="9" fill="#8b5a2b"/><circle cx="26" cy="36" r="5" fill="#e8c39e"/><circle cx="74" cy="36" r="5" fill="#e8c39e"/>
+<circle cx="50" cy="38" r="23" fill="#8b5a2b"/><ellipse cx="50" cy="44" rx="17" ry="14" fill="#e8c39e"/>
+<g class="mk-eyes"><circle cx="43" cy="36" r="3.4" fill="#1b1b1b"/><circle cx="57" cy="36" r="3.4" fill="#1b1b1b"/><circle cx="44" cy="35" r="1.1" fill="#fff"/><circle cx="58" cy="35" r="1.1" fill="#fff"/></g>
+<path d="M43 48q7 6 14 0" fill="none" stroke="#5a3418" stroke-width="2.4" stroke-linecap="round"/><circle cx="38" cy="45" r="2.6" fill="#f4a0a0" opacity=".7"/><circle cx="62" cy="45" r="2.6" fill="#f4a0a0" opacity=".7"/></svg>`;
 function treeSvg(p){const h=22+p*56,top=102-h,sc=.45+p*.55,n=p<.03?0:Math.max(2,Math.round(p*8)),F=[];
   for(let i=0;i<n;i++){const s=i%2?1:-1,k=Math.floor(i/2),ex=50+s*(16+k*6)*sc,ey=top+6+k*7*sc,cx=50+s*12*sc,cy=top-14*sc;F.push(`<path d="M50 ${top} Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="${k%2?'#4cbf68':'#6fe08a'}" stroke-width="${3+p*3}" stroke-linecap="round"/>`)}
   const sprout=p<.03?`<path d="M50 ${top} q-7 -7 -12 -3 M50 ${top} q7 -7 12 -3" stroke="#6fe08a" stroke-width="3" fill="none" stroke-linecap="round"/>`:'';
@@ -324,11 +316,11 @@ const mkCss=document.createElement('style');mkCss.textContent=`
 #mkm .mk-in{display:block;transition:transform .2s}#mkm.flip .mk-in{transform:scaleX(-1)}
 #mkm.hop .mk-svg{animation:mkhop .55s ease-in-out 2}@keyframes mkhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-34px) rotate(-6deg)}}
 #mkm.jump .mk-svg{animation:mkjump .5s ease-in-out 3}@keyframes mkjump{50%{transform:translateY(-46px)}}
-#mkm.hop .mk-legl,#mkm.jump .mk-legl{animation:mkleg .27s ease-in-out infinite alternate;transform-origin:52px 112px}
-#mkm.hop .mk-legr,#mkm.jump .mk-legr{animation:mkleg .27s ease-in-out infinite alternate-reverse;transform-origin:72px 112px}@keyframes mkleg{to{transform:rotate(22deg)}}
-.mk-armr{animation:mkwave 1.6s ease-in-out infinite;transform-origin:44px 90px}@keyframes mkwave{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(14deg)}80%{transform:rotate(-10deg)}}
-.mk-tail{animation:mktail 2.4s ease-in-out infinite;transform-origin:78px 106px}@keyframes mktail{50%{transform:rotate(12deg)}}
-.mk-eyes{animation:mkblink 4s infinite;transform-origin:62px 49px}@keyframes mkblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#mkm.hop .mk-legl,#mkm.jump .mk-legl{animation:mkleg .27s ease-in-out infinite alternate;transform-origin:40px 96px}
+#mkm.hop .mk-legr,#mkm.jump .mk-legr{animation:mkleg .27s ease-in-out infinite alternate-reverse;transform-origin:60px 96px}@keyframes mkleg{to{transform:rotate(22deg)}}
+.mk-armr{animation:mkwave 1.6s ease-in-out infinite;transform-origin:67px 72px}@keyframes mkwave{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(-18deg)}80%{transform:rotate(8deg)}}
+.mk-tail{animation:mktail 2.4s ease-in-out infinite;transform-origin:66px 88px}@keyframes mktail{50%{transform:rotate(12deg)}}
+.mk-eyes{animation:mkblink 4s infinite;transform-origin:50px 36px}@keyframes mkblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 #mks{position:fixed;bottom:118px;z-index:41;width:min(330px,calc(100vw - 24px));background:var(--ink);color:var(--on);border-radius:18px;padding:14px 16px;box-shadow:0 8px 24px #0007;font-size:15px;line-height:1.45}
 #mks p+p{margin-top:8px}#mks .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#mks button{border:0;border-radius:10px;padding:8px 12px;font-weight:700;background:var(--on);color:var(--ink);min-height:40px}#mks button.y{background:var(--sun);color:var(--on)}
 #mks .q{font-family:Gloock,Georgia,serif;font-size:19px;line-height:1.25}
