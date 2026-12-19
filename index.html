@@ -417,20 +417,20 @@ const p=document.createElement('div');p.id='mup';p.className='hide';p.setAttribu
 p.innerHTML=`<div class="r"><h3 style="flex:1">Music</h3><button id="mux" aria-label="Close music panel">Close</button></div>
 <div class="r"><span style="flex:1;font-weight:600">🌊 Beach tune</span><button id="mut">Play</button></div>
 <div style="font-weight:600">🎧 My playlist</div><div class="r"><input id="mul" placeholder="Paste a Spotify or YouTube link" autocomplete="off"><button class="y" id="mus2">Add</button></div>
-<small>Works with Spotify, YouTube, Apple Music and SoundCloud links. Press play in the player below. Sign in to Spotify in this browser to hear full songs.</small><div id="muf"></div><button id="mur" hidden>Remove my playlist</button>`;document.body.append(p);
+<small>Your song starts on your first tap or click on the page. Works with Spotify, YouTube, Apple Music and SoundCloud links. Press play in the player below. Sign in to Spotify in this browser to hear full songs.</small><div id="muf"></div><button id="mur" hidden>Remove my playlist</button>`;document.body.append(p);
 function embed(u){u=(u||'').trim();let m;
   if(m=u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist|show|episode)\/([A-Za-z0-9]+)/))return[`https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0`,m[1]==='track'?152:352];
-  if(m=u.match(/[?&]list=([A-Za-z0-9_-]+)/))return[`https://www.youtube.com/embed/videoseries?list=${m[1]}`,203];
-  if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{11})/))return[`https://www.youtube.com/embed/${m[1]}`,203];
+  if(m=u.match(/[?&]list=([A-Za-z0-9_-]+)/))return[`https://www.youtube.com/embed/videoseries?list=${m[1]}&enablejsapi=1&autoplay=1&loop=1&playsinline=1`,203];
+  if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{11})/))return[`https://www.youtube.com/embed/${m[1]}?enablejsapi=1&autoplay=1&loop=1&playlist=${m[1]}&playsinline=1`,203];
   if(m=u.match(/^https:\/\/music\.apple\.com\/(.+)$/))return[`https://embed.music.apple.com/${m[1]}`,300];
   if(/^https:\/\/(on\.)?soundcloud\.com\//.test(u))return[`https://w.soundcloud.com/player/?url=${encodeURIComponent(u)}&color=%23ffd43b`,300];
   return null}
 const f=p.querySelector('#muf'),inp=p.querySelector('#mul'),rmv=p.querySelector('#mur');
 function show(u){const e=embed(u);if(!e){f.innerHTML='';rmv.hidden=true;return false}f.innerHTML=`<iframe src="${e[0]}" height="${e[1]}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="My playlist"></iframe>`;rmv.hidden=false;inp.value=u;return true}
-let saved='';try{saved=localStorage.getItem('dear2027-playlist')||''}catch(e){}if(saved)show(saved);
+const DEF='https://youtu.be/kjTWUTQKje4';let saved=null;try{saved=localStorage.getItem('dear2027-playlist')}catch(e){}if(saved==null)saved=DEF;if(saved&&saved!=='none')show(saved);const yt=c=>{const fr=f.querySelector('iframe');if(fr&&/youtube\.com/.test(fr.src))fr.contentWindow.postMessage(JSON.stringify({event:'command',func:c,args:[]}),'*')};const kick=e=>{if(p.contains(e.target))return;yt('unMute');yt('playVideo');off()},off=()=>['pointerdown','keydown','touchend'].forEach(t=>removeEventListener(t,kick,true));['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,kick,true));
 p.querySelector('#mus2').onclick=()=>{if(show(inp.value)){try{localStorage.setItem('dear2027-playlist',inp.value.trim())}catch(e){}if(window.__beachOn)window.__beachToggle()}else{inp.focus();inp.setCustomValidity('That link doesn\'t look like Spotify, YouTube, Apple Music or SoundCloud');inp.reportValidity();setTimeout(()=>inp.setCustomValidity(''),2500)}};
 inp.addEventListener('keydown',e=>{if(e.key==='Enter')p.querySelector('#mus2').click()});
-rmv.onclick=()=>{f.innerHTML='';rmv.hidden=true;inp.value='';try{localStorage.removeItem('dear2027-playlist')}catch(e){}};
+rmv.onclick=()=>{f.innerHTML='';rmv.hidden=true;inp.value='';try{localStorage.setItem('dear2027-playlist','none')}catch(e){}};
 const tb=p.querySelector('#mut');tb.onclick=()=>{window.__beachToggle();};
 window.__beachSync=on=>{tb.textContent=on?'Pause':'Play';tb.classList.toggle('y',on)};
 p.querySelector('#mux').onclick=()=>p.classList.add('hide');
