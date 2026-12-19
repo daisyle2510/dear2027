@@ -254,8 +254,47 @@ function planSheet(){const m=cm,g=goal();sheet('Plan '+M[m],`<label>Anything Cla
     const ok=(Array.isArray(r)?r:[]).filter(x=>x&&x.title&&N(x.start)>=f&&N(x.end)<=L&&x.end>=x.start).slice(0,8);if(!ok.length)throw 0;if(!dlg.open)return;
     sheet('Ideas for '+M[m],ok.map((x,i)=>`<label class="in"><input type="checkbox" name="s${i}" checked><span>${esc(x.title)}<small class="soft" style="display:block">${span(x)}</small></span></label>`).join(''),{label:'Add to planner',save:v=>{ok.forEach((x,i)=>v['s'+i]&&put('items',uid()+i,{title:String(x.title).slice(0,80),type:x.start===x.end?'action':'project',start:x.start,end:x.end,goal:true,done:false},'Added'))}})}catch(x){b.disabled=false;b.textContent='Try again';toast(x?.code==='rate_limited'?'Claude is busy, try again in a minute':x?.code==='not_granted'?'Claude needs your permission to suggest steps':'No suggestions came back. Try again.')}}}
 
+/* monkey + banana tree buddy (bottom right) */
+const MK_SVG=`<svg viewBox="0 0 80 90" width="70" height="79" aria-hidden="true"><path d="M58 70c14 4 16-14 8-18" fill="none" stroke="#7a4a24" stroke-width="5" stroke-linecap="round"/><ellipse cx="40" cy="66" rx="20" ry="20" fill="#8b5a2b"/><ellipse cx="40" cy="70" rx="12" ry="13" fill="#e8c39e"/><circle cx="16" cy="32" r="9" fill="#8b5a2b"/><circle cx="64" cy="32" r="9" fill="#8b5a2b"/><circle cx="16" cy="32" r="5" fill="#e8c39e"/><circle cx="64" cy="32" r="5" fill="#e8c39e"/><circle cx="40" cy="32" r="22" fill="#8b5a2b"/><ellipse cx="40" cy="38" rx="16" ry="13" fill="#e8c39e"/><circle cx="33" cy="30" r="3.2" fill="#1b1b1b" class="mk-eye"/><circle cx="47" cy="30" r="3.2" fill="#1b1b1b" class="mk-eye"/><circle cx="34" cy="29" r="1" fill="#fff"/><circle cx="48" cy="29" r="1" fill="#fff"/><path class="mk-mouth" d="M33 42q7 6 14 0" fill="none" stroke="#5a3418" stroke-width="2.4" stroke-linecap="round"/><circle cx="29" cy="39" r="2.5" fill="#f4a0a0" opacity=".7"/><circle cx="51" cy="39" r="2.5" fill="#f4a0a0" opacity=".7"/></svg>`;
+function treeSvg(p){const h=8+p*62,top=102-h,sc=.45+p*.55,n=p<.03?0:Math.max(2,Math.round(p*8)),F=[];
+  for(let i=0;i<n;i++){const s=i%2?1:-1,k=Math.floor(i/2),ex=50+s*(16+k*6)*sc,ey=top+6+k*7*sc,cx=50+s*12*sc,cy=top-14*sc;F.push(`<path d="M50 ${top} Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="${k%2?'#4cbf68':'#6fe08a'}" stroke-width="${3+p*3}" stroke-linecap="round"/>`)}
+  const sprout=p<.03?`<path d="M50 ${top} q-7 -7 -12 -3 M50 ${top} q7 -7 12 -3" stroke="#6fe08a" stroke-width="3" fill="none" stroke-linecap="round"/>`:'';
+  const bc=p>=1?'#ffd43b':'#9be07a',bn=p>=.75?[-7,-3.5,0,3.5,7].map((d,i)=>`<path d="M${50+d} ${top+4} q${d<0?-4:4} 7 ${d<0?1:-1} 12" stroke="${bc}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`).join(''):'';
+  return `<svg viewBox="0 0 100 110" width="84" height="92" aria-hidden="true"><ellipse cx="50" cy="104" rx="26" ry="5" fill="#0b2156"/><path d="M50 104 C${50+3*sc} ${104-h*.5} ${50-2*sc} ${top+h*.3} 50 ${top}" stroke="#a5713f" stroke-width="${3+p*4}" fill="none" stroke-linecap="round"/>${bn}${F.join('')}${sprout}</svg>`}
+const mkCss=document.createElement('style');mkCss.textContent=`#mk{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+#mk>*{pointer-events:auto}#mkb{display:flex;align-items:flex-end;gap:0;background:var(--deep);border:1px solid var(--line);border-radius:20px;padding:6px 8px 2px;cursor:pointer;box-shadow:0 6px 20px #0006;color:inherit}
+#mkb:hover svg{transform:translateY(-2px)}#mkb svg{transition:transform .2s}#mkp{font:700 13px Figtree,sans-serif;color:var(--sun);align-self:center;padding:0 4px}
+#mks{max-width:min(330px,calc(100vw - 28px));background:var(--ink);color:var(--on);border-radius:18px 18px 4px 18px;padding:14px 16px;box-shadow:0 8px 24px #0007;font-size:15px;line-height:1.45}
+#mks p+p{margin-top:8px}#mks .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#mks button{border:0;border-radius:10px;padding:8px 12px;font-weight:700;background:var(--on);color:var(--ink);min-height:40px}#mks button.y{background:var(--sun);color:var(--on)}
+.mk-hop{animation:mkhop .6s ease 2}@keyframes mkhop{50%{transform:translateY(-8px)}}
+@media(max-width:600px){#mkb svg{width:56px;height:62px}}`;document.head.append(mkCss);
+const mk=document.createElement('div');mk.id='mk';mk.innerHTML='<div id="mks" hidden role="status"></div><button id="mkb" aria-label="Ask your monkey for help with your plan"></button>';document.body.append(mk);
+let mkOpen=false;
+function mkTips(){const g=goal(),p=pct(),pc=Math.floor(p*100),out=[];let act=[];
+  const inYear=TODAY>=Y0&&TODAY<=Y1,m=inYear?mon(TODAY):TODAY<Y0?0:11,tg=target(m),u=esc(g.unit||'');
+  if(p>=1){out.push(`You did it! 100% 🍌 The tree is full of bananas and I'm eating them all. Thank you!`);return{out,act:[['Set a new goal','goal']]}}
+  if(!Object.keys(g.log||{}).length&&g.current===g.start){out.push(`Hi! I'm your monkey. Every 1% you grow, my banana tree grows. At 100% it gives me bananas!`);out.push(`First, log your current count so I know where we're starting.`);act.push(['Log my count','log'])}
+  else{out.push(`You're at <b>${pc}%</b>. ${pc<30?'The tree is just getting started.':pc<70?'The tree is growing nicely!':'Almost bananas!'}`);
+    const left=tg-g.current;
+    if(!inYear&&TODAY<Y0)out.push(`${left>0?`2027 hasn't started yet. Your January target is ${num(tg)} ${u}, so you need ${num(left)} more by the end of January.`:`You've already passed your January target of ${num(tg)}, and 2027 hasn't even started!`}`);
+    else if(left>0){const end=first(m)+len(m)-1,wk=Math.max(1,Math.ceil((end-TODAY+1)/7));out.push(`You're ${num(left)} ${u} behind your ${M[m]} target. That's about <b>${num(Math.ceil(left/wk))} a week</b> to catch up.`);
+      if(left>(tg-(m?target(m-1):g.start))*.5){out.push(`That's a big jump. I can spread what's left evenly over the rest of the year so each month feels doable.`);act.push(['Rebalance my targets','reb'])}}
+    else out.push(`You're ${num(-left)} ahead of your ${M[m]} target. Nice! I can raise the next months to match your pace.`),act.push(['Raise my targets','reb']);
+    act.push(['Log my count','log'])}
+  const soon=all().filter(i=>i.type!=='hol'&&N(i.end)>=TODAY&&N(i.start)<=Math.max(TODAY,Y0)+21).slice(0,2);
+  soon.forEach(i=>out.push(i.type==='trip'?`Heads up: <b>${esc(i.title)}</b> starts ${fmt(N(i.start))}. Plan some posts ahead so your goal keeps moving while you're away.`:`Coming up: <b>${esc(i.title)}</b> on ${fmt(N(i.start))}. ${/exam|test|tcf/i.test(i.title)?'Leave room to study that week.':'Could you film something there?'}`));
+  return{out,act}}
+function mkShow(extra){const s=$('#mks'),{out,act}=mkTips();s.innerHTML=(extra?`<p><b>${extra}</b></p>`:'')+out.map(x=>'<p>'+x+'</p>').join('')+`<div class="row">${act.map(([l,k],i)=>`<button class="${i?'':'y'}" data-mk="${k}">${l}</button>`).join('')}<button data-mk="x">Close</button></div>`;s.hidden=false;mkOpen=true}
+function mkRebalance(){const g=goal(),inYear=TODAY>=Y0&&TODAY<=Y1,m=inYear?mon(TODAY):0,t={...(g.targets||{})},n=12-m;for(let k=m;k<12;k++)t[k]=Math.round(g.current+(g.target-g.current)*(k-m+1)/n);put('settings','goal',{...g,targets:t},'Monkey adjusted your monthly targets')}
+$('#mkb').onclick=()=>{if(mkOpen){$('#mks').hidden=true;mkOpen=false}else mkShow()};
+$('#mks').addEventListener('click',e=>{const k=e.target.dataset?.mk;if(!k)return;$('#mks').hidden=true;mkOpen=false;if(k==='log')logForm();if(k==='reb')mkRebalance();if(k==='goal'){location.hash='goal';goalForm()}});
+let mkLast=+localStorage.getItem('dear2027-mk')||-1;
+function monkey(){const p=pct(),pc=Math.floor(p*100);$('#mkb').innerHTML=treeSvg(p)+`<span id="mkp">${pc}%</span>`+MK_SVG;
+  if(ready&&mkLast>=0&&pc>mkLast){const b=$('#mkb');b.classList.remove('mk-hop');void b.offsetWidth;b.classList.add('mk-hop');mkShow(pc>=100?'🍌 BANANAS! You hit 100%!':`🌱 Your tree grew! ${mkLast}% → ${pc}%`)}
+  if(ready){mkLast=pc;localStorage.setItem('dear2027-mk',pc)}if(mkOpen&&ready&&!$('#mks').hidden)return}
+
 /* routing and start */
-function render(){goalv();if(view==='year')year();if(view==='month')month();}
+function render(){goalv();monkey();if(view==='year')year();if(view==='month')month();}
 function route(){const h=location.hash.slice(1),m=/^month-(\d+)$/.exec(h);const old=view;view=m||h==='month'?'month':['board','goal'].includes(h)?h:'year';if(m)cm=Math.max(0,Math.min(11,m[1]-1));['year','month','board','goal'].forEach(v=>$('#v-'+v).hidden=v!==view);$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));render();if(old!==view)scrollTo(0,0)}
 addEventListener('hashchange',route);let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;render()}});
 async function connect(){const use=n=>self.claude?.use?self.claude.use(n).catch(()=>null):Promise.resolve(null),st=$('#status');
