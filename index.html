@@ -382,7 +382,12 @@ function extHours(){if(extDone||!ready)return;extDone=true;const q=new URLSearch
   if(sid){seen.push(sid);localStorage.setItem('dear2027-sids',JSON.stringify(seen.slice(-200)))}}
 
 /* routing and start */
-function render(){extHours();goalv();prv();jarv();monkey();if(view==='year')year();if(view==='month')month();}
+function gameHours(){if(!ready)return;let t=0,a=0;try{t=+localStorage.getItem('dear2027-french-ms')||0;a=+localStorage.getItem('dear2027-french-ack')||0}catch(e){return}
+  const d=t-a;if(d<60000)return;const h=Math.round(d/36000)/100;localStorage.setItem('dear2027-french-ack',String(a+h*3600000));
+  const g=goal(),c=Math.round((g.current+h)*100)/100,n={...g,current:c};if(TODAY>=Y0&&TODAY<=Y1)n.log={...g.log,[mon(TODAY)]:c};
+  const mins=Math.round(h*60),lbl=mins<60?mins+' min':(Math.round(h*100)/100)+' h';put('settings','goal',n,`+${lbl} of French from your game. Your tree grew! 🌴`)}
+addEventListener('storage',e=>{if(e.key==='dear2027-french-ms')gameHours()});addEventListener('focus',()=>gameHours());
+function render(){extHours();gameHours();goalv();prv();jarv();monkey();if(view==='year')year();if(view==='month')month();}
 function route(){const h=location.hash.slice(1),m=/^month-(\d+)$/.exec(h);const old=view;view=m||h==='month'?'month':['board','goal','jar'].includes(h)?h:'year';if(m)cm=Math.max(0,Math.min(11,m[1]-1));['year','month','board','goal','jar'].forEach(v=>$('#v-'+v).hidden=v!==view);$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));render();if(old!==view)scrollTo(0,0)}
 addEventListener('hashchange',route);let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;render()}});
 async function connect(){const use=n=>self.claude?.use?self.claude.use(n).catch(()=>null):Promise.resolve(null),st=$('#status');
