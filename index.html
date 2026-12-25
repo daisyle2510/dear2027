@@ -370,8 +370,19 @@ function monkey(){const p=pct(),pc=Math.floor(p*100);if(!ready)return;
   else if(mkDay!==TODAY){mkDay=TODAY;localStorage.setItem('dear2027-mkday',TODAY);setTimeout(()=>{mkAnim('jump');mkShow('Good '+(new Date().getHours()<12?'morning':new Date().getHours()<18?'afternoon':'evening')+', Daisy!',true)},1200)}
   mkLast=pc;localStorage.setItem('dear2027-mk',pc)}
 
+/* hours from outside (e.g. the French game): ?addhours=0.75&from=French%20game&sid=abc123 */
+let extDone=false;
+function extHours(){if(extDone||!ready)return;extDone=true;const q=new URLSearchParams(location.search),h=parseFloat(q.get('addhours'));if(!(h>0&&h<=24))return;
+  const sid=(q.get('sid')||'').slice(0,64),from=(q.get('from')||'').slice(0,40),seen=JSON.parse(localStorage.getItem('dear2027-sids')||'[]');
+  history.replaceState(null,'',location.pathname+location.hash);
+  if(sid&&seen.includes(sid)){toast('Those hours were already added');return}
+  const g=goal(),inY=TODAY>=Y0&&TODAY<=Y1,c=Math.round((g.current+h)*100)/100,n={...g,current:c};if(inY)n.log={...g.log,[mon(TODAY)]:c};
+  const mins=Math.round(h*60),lbl=mins<60?mins+' min':(Math.round(h*100)/100)+' h';
+  put('settings','goal',n,`+${lbl} of French${from?' from '+from:''}. Your tree grew! 🌴`);
+  if(sid){seen.push(sid);localStorage.setItem('dear2027-sids',JSON.stringify(seen.slice(-200)))}}
+
 /* routing and start */
-function render(){goalv();prv();jarv();monkey();if(view==='year')year();if(view==='month')month();}
+function render(){extHours();goalv();prv();jarv();monkey();if(view==='year')year();if(view==='month')month();}
 function route(){const h=location.hash.slice(1),m=/^month-(\d+)$/.exec(h);const old=view;view=m||h==='month'?'month':['board','goal','jar'].includes(h)?h:'year';if(m)cm=Math.max(0,Math.min(11,m[1]-1));['year','month','board','goal','jar'].forEach(v=>$('#v-'+v).hidden=v!==view);$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+view));render();if(old!==view)scrollTo(0,0)}
 addEventListener('hashchange',route);let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;render()}});
 async function connect(){const use=n=>self.claude?.use?self.claude.use(n).catch(()=>null):Promise.resolve(null),st=$('#status');
